@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="zh-tw">
+  <head>
+    <title>主目錄</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css">
+    <script src="https://unpkg.com/jquery@3.4.1/dist/jquery.min.js"></script>
+    <script src="https://unpkg.com/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-default">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand">
+            <img src="F.jpg">
+          </a>
+          <button class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu">
+            <span class="sr-only">導覽按鈕1</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+        <div id="navbar-menu" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="/test0">首頁</a></li> 
+              {% for i in range(0,(conx|length),3) %}
+                {% if loop.previtem is defined %}
+                    {% if conx[loop.previtem] % 10 == 0 and conx[i] % 10 == 0 %}
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                    {% elif (conx[loop.previtem] % 10 == 0) and (conx[i] % 10 != 0) %}  
+                        <ul class="dropdown-menu">
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 != 0) %}  
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 == 0) %}  
+                        </ul>
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                          </a>
+                    {% endif %}
+                {% else %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                {% endif %}          
+              {% endfor %}             
+              {% if conx[(conx|length)-3] % 10 == 0 %}
+                  </li>
+                  
+              {% else %}
+                       </ul> 
+                     </li> 
+                     
+              {% endif %}
+            
+            <li><a href="/index">登出</a></li>    
+          </ul>
+          
+          <p class="navbar-text">歡迎來到muchung!</p>
+        </div>
+      </div>
+    </nav>
+    <div>
+      <br>
+      <p align=center>{{str1}}</p>
+    </div>
+
+ <div>
+  <div>
+   <div style="text-align: center;"><big><big>客戶資料新增</big></big><br>
+     <br>
+   </div>
+   <form target="_self" method="post" action="/pro101insert" name="programlistset">
+    <div style="text-align: center;">客 &nbsp; &nbsp;
+    戶 &nbsp; &nbsp; 名 &nbsp; &nbsp; 稱 &nbsp; &nbsp;
+    ID：<input name="customid"><br>
+    </div>
+    <br>
+    <div style="text-align: center;">客 &nbsp; &nbsp;
+    &nbsp;&nbsp; 戶 &nbsp; &nbsp;&nbsp; &nbsp; 名
+    &nbsp; &nbsp;&nbsp;&nbsp; 稱&nbsp;：<input name="customname"><br>
+    </div>
+    <br>
+    <div style="text-align: center;">聯 &nbsp; &nbsp;
+    絡 &nbsp; &nbsp; 人 &nbsp; &nbsp; 姓 &nbsp; &nbsp;
+    名：<input name="cmanname"><br>
+    </div>
+    <br>
+    <div style="text-align: center;">聯 &nbsp; &nbsp;
+    &nbsp;絡 &nbsp; &nbsp; &nbsp;人 &nbsp;&nbsp;
+    &nbsp; line_id：<input name="cmanline_id"></div>
+    <br>
+    <div style="text-align: center;">聯 &nbsp;&nbsp;
+    &nbsp;絡 &nbsp;&nbsp; &nbsp;人 &nbsp;&nbsp;
+    &nbsp;電 &nbsp;&nbsp; &nbsp;話： <input name="cmantel"></div>
+    <br>
+    <div style="text-align: center;">客 &nbsp; &nbsp;
+    &nbsp; &nbsp;戶 &nbsp; &nbsp; &nbsp; &nbsp;地
+    &nbsp; &nbsp; &nbsp; &nbsp;址：&nbsp;<input name="cadd"></div>
+    <br>
+    <div style="text-align: center;">客戶GPS經緯度座標位置：<input name="ccoordinate"></div>
+    <br>
+    <div style="text-align: center;"> <button style="width: 80px; height: 30px; font-size: 20px;" name="sureb">確定</button> 
+                                      <button style="width: 80px; height: 30px; font-size: 20px;" name="reset" type="reset">清空</button>&nbsp; 
+                                      <a href="/test101c" id="test">
+                                        <button type="button" style="width: 80px; height: 30px; font-size: 20px;" name="cancelb">取消</button>
+                                      </a> 
+                                     <br>
+    </div>
+    <br>
+   </form>
+     <br>
+  </div>
+    <br>
+ </div>
+   <br>
+   <br>
+ </body>
+</html>

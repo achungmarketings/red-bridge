@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css">
+    <script src="https://unpkg.com/jquery@3.4.1/dist/jquery.min.js"></script>
+    <script src="https://unpkg.com/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+    <title>程式權限設定暨清單查詢powerset01</title>
+</head>
+<body>
+        <nav class="navbar navbar-default">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand">
+            <img src="F.jpg">
+          </a>
+          <button class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu">
+            <span class="sr-only">導覽按鈕1</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+        <div id="navbar-menu" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="/test0">首頁</a></li>  
+              {% for i in range(0,(conx|length),3) %}
+                {% if loop.previtem is defined %}
+                    {% if conx[loop.previtem] % 10 == 0 and conx[i] % 10 == 0 %}
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                    {% elif (conx[loop.previtem] % 10 == 0) and (conx[i] % 10 != 0) %}  
+                        <ul class="dropdown-menu">
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 != 0) %}  
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 == 0) %}  
+                        </ul>
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                          </a>
+                    {% endif %}
+                {% else %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                {% endif %}          
+              {% endfor %}             
+              {% if conx[(conx|length)-3] % 10 == 0 %}
+                  </li>
+                  
+              {% else %}
+                       </ul> 
+                     </li> 
+                     
+              {% endif %}
+            
+            <li><a href="/index">登出</a></li>
+          </ul>
+          <p class="navbar-text">歡迎來到muchung!</p>
+        </div>
+      </div>
+    </nav>
+        <h1>程式權限設定暨清單查詢</h1>
+        
+        <table border="1" bordercolor="blue" rules = "rows">
+                <tr>
+                {% for i in columnpower1 %}
+                    <td bgcolor="grey"  width={{(width1/(columnpower1|length))+2}} align="center" >{{i}}</td>
+                {% endfor %}
+                  <td bgcolor="grey"  width={{(width1/(columnpower1|length))+2}} align="center" >選-不選-確定修改</td>
+                  <td bgcolor="grey"  width={{(width1/(columnpower1|length))+2}} align="center" >刪除</td>
+                </tr>
+                {% for j in range(0,data1|length,(columnpower1|length)) %}
+                    <tr>
+                        <td   width={{(width1/(columnpower1|length))+2}} align="center">{{data1[j]}}</td>
+                        <td   width={{(width1/(columnpower1|length))+2}} align="center">{{data1[j+1]}}</td>
+                        <td   width={{(width1/(columnpower1|length))+2}} align="center">{{data1[j+2]}}</td>
+                        <td   width={{(width1/(columnpower1|length))+2}} align="center"><form name="frm" method="post" action="/test103editf?poweruserid={{data1[j]}}&powerpid={{data1[j+1]}}">1<input type="radio" name="radio1" value="1" >  0  <input type="radio" name="radio1" value="0" >    <button style="width: 50px; " name="sureb">修改</button></form></td>
+                        <td   width={{(width1/(columnpower1|length))+2}} align="center"><a href="/test103del?poweruserid={{data1[j]}}&powerpid={{data1[j+1]}}">刪除</a> </td>
+                    </tr>
+                {% endfor %}
+        </table>
+        <script>
+          var myFunction = function(){
+            alert('{{data1[j]}}')
+          }
+        </script>
+
+</body>
+</html>

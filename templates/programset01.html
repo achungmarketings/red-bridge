@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+  
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+  <title>程式清單建立programset01</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css">
+    <script src="https://unpkg.com/jquery@3.4.1/dist/jquery.min.js"></script>
+    <script src="https://unpkg.com/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+  
+</head>
+<body>
+      <nav class="navbar navbar-default">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand">
+            <img src="F.jpg">
+          </a>
+          <button class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu">
+            <span class="sr-only">導覽按鈕1</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+        <div id="navbar-menu" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="/test0">首頁</a></li>  
+              {% for i in range(0,(conx|length),3) %}
+                {% if loop.previtem is defined %}
+                    {% if conx[loop.previtem] % 10 == 0 and conx[i] % 10 == 0 %}
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                    {% elif (conx[loop.previtem] % 10 == 0) and (conx[i] % 10 != 0) %}  
+                        <ul class="dropdown-menu">
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 != 0) %}  
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 == 0) %}  
+                        </ul>
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                          </a>
+                    {% endif %}
+                {% else %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                {% endif %}          
+              {% endfor %}             
+              {% if conx[(conx|length)-3] % 10 == 0 %}
+                  </li>
+                  
+              {% else %}
+                       </ul> 
+                     </li> 
+                     
+              {% endif %}
+            
+            <li><a href="/index">登出</a></li>
+          </ul>
+          <p class="navbar-text">歡迎來到muchung!</p>
+        </div>
+      </div>
+    </nav>
+
+<div>
+<div>
+<div style="text-align: center;"><big><big>程式清單建立</big></big><br>
+<br>
+</div>
+<form target="_self" method="post" action="/test102a" name="programlistset">
+  <div style="text-align: center;">程&nbsp; 式&nbsp; 編&nbsp; 號 ：<input name="proid"><br>
+  </div>
+  <br>
+  <div style="text-align: center;">程&nbsp; 式&nbsp; 名&nbsp; 稱 ：<input name="proname"><br>
+  </div>
+  <br>
+  <div style="text-align: center;">程式執行內容：<input name="proexc"><br>
+  </div>
+  <br>
+  <div style="text-align: center;">
+    <button style="width: 80px; height: 30px; font-size: 20px;" name="sureb">確定</button>
+    <button style="width: 80px; height: 30px; font-size: 20px;" name="reset" type="reset">清空</button>&nbsp;
+    <a href='/test102c' id=test><button type="button" style="width: 80px; height: 30px; font-size: 20px;" name="cancelb">取消</button></a>
+  <br>
+  </div>
+  <br>
+</form>
+<br>
+</div>
+<br>
+</div>
+
+<br>
+
+<br>
+
+</body></html>

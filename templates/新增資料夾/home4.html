@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+        <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.14.0/jquery.validate.min.js"></script>
+        <script src="./js/login.js"></script>
+        <title>Home</title>
+</head>
+<body>
+        <h1>My Website Text {{width1}}</h1>
+        
+        <table border="1" bordercolor="blue" rules = "rows">
+                <tr>
+                {% for i in columnname1 %}
+                    <th bgcolor="grey"  width={{(width1/9)}} align="center" >{{i}}</td>
+                {% endfor %}
+                </tr>
+                {% for j in range(13) %}
+                    <tr>
+                    {% for i in range(3) %}
+                        {% for k in range(3) %}
+                            <td   width={{(width1/9)}} align="center">{{i}}{{j}}{{k}}</td>
+                        {% endfor %}
+                    {% endfor %}
+                    </tr>
+                {% endfor %}
+        </table>
+
+</body>
+</html>

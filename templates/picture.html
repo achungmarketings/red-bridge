@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<title>燈具平面圖查詢-平面圖顯示picture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css" />
+<script src="https://unpkg.com/jquery@3.4.1/dist/jquery.min.js"></script>
+<script src="https://unpkg.com/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+
+<style>
+  * { margin:0; padding:0; }
+  .con { position: relative; }
+  .con div { position: absolute; }
+  .img1 { top: 0; left: 0; }
+  {% for idx in range(img|length) %}
+  .popup{{ idx+2 }} {
+    display: none;
+    position: fixed;
+    top: -150px;    left: 0;
+    width: 100%; height: 200px;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .form{{ idx+2 }}  {
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    width: 500px; height: 200px;
+  }
+  .popup{{ idx+2 }}:target {
+    display: flex;
+  }
+  {% endfor %}
+  input{ 
+    width:40%;
+    height: 30px; 
+    margin: 8px; 
+    border: 2px solid red; 
+    border-radius: 4px; 
+  } 
+
+  /* 由Jinja動態生成CSS變數 */
+  :root {
+    {% for idx in range(img|length) %}
+      --size-{{ idx+2 }}: {{ img[idx] }}px;
+      --size-{{ idx+2 }}x: {{ imgx[idx] }}px;
+    {% endfor %}
+  }
+
+  /* 依據動態圖片數產生位置class */
+  {% for idx in range(img|length) %}
+  .img{{ idx+2 }} {
+    top: var(--size-{{ idx+2 }});
+    left: var(--size-{{ idx+2 }}x);
+    color:red;
+  }
+  {% endfor %}
+
+  select {
+  background: #003d79;
+  color: red;
+  margin: 15px;
+  width: 200px;
+  height: 3em;
+  padding: 8px;
+  position: relative;
+  border-radius: 5px;
+  appearance: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E"), linear-gradient(#003d79, #003d79);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E"), -webkit-linear-gradient(#003d79, #003d79);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E"), -moz-linear-gradient(#003d79, #003d79);
+  background-position: right 0.5em top 50%, 0 0;
+  background-size: contain, cover;
+  background-repeat: no-repeat, repeat;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-default">
+  <div class="container">
+    <div class="navbar-header">
+      <a class="navbar-brand"><img src="F.jpg" alt="logo"></a>
+      <button class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu">
+        <span class="sr-only">導覽按鈕1</span>
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+    </div>
+    <div id="navbar-menu" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="/test0">首頁</a></li>
+        {% for i in range(0,(conx|length),3) %}
+          {% if loop.previtem is defined %}
+            {% if conx[loop.previtem] % 10 == 0 and conx[i] % 10 == 0 %}
+              </li>
+              <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                  <label>{{conx[i+1]}}</label><span class="caret"></span>
+                </a>
+            {% elif (conx[loop.previtem] % 10 == 0) and (conx[i] % 10 != 0) %}
+              <ul class="dropdown-menu">
+              <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+            {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 != 0) %}
+              <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+            {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 == 0) %}
+              </ul>
+              <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                  <label>{{conx[i+1]}}</label><span class="caret"></span>
+                </a>
+            {% endif %}
+          {% else %}
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <label>{{conx[i+1]}}</label><span class="caret"></span>
+              </a>
+          {% endif %}
+        {% endfor %}
+        {% if conx[(conx|length)-3] % 10 == 0 %}
+          </li>
+        {% else %}
+          </ul>
+          </li>
+        {% endif %}
+        <li><a href="/index">登出</a></li>
+      </ul>
+      <p class="navbar-text">歡迎來到muchung!</p>
+    </div>
+  </div>
+</nav>
+
+<div id="popupid" class="popup">
+   <div class="form">
+     <form name="frm" method="post" action="/test107post">
+        <div class="select">請輸入欲查詢的條件
+          <select name="cutomer" required >
+             <option value="0" selected>請輸入客戶選項</option>
+             {% for i in range(0,(lista|length),2) %}
+                 <option value={{lista[i]}}>{{lista[i+1]}}</option>
+             {% endfor %}
+          </select>
+          <select name="subcompany" required>
+             <option value="0" selected>請輸入子公司選項</option>
+             {% for i in range(1,(listb|length),3) %}
+                 <option value={{listb[i]}}>{{listb[i+1]}}</option>
+             {% endfor %}
+          </select>
+          <select name="building" required>
+             <option value="0" selected>請輸入建築物選項</option>
+             {% for i in range(3,(listc|length),5) %}
+                 <option value={{listc[i]}}>{{listc[i+1]}}</option>
+             {% endfor %}
+          </select>
+          <select name="floor" required>
+             <option value="0" selected>請輸入樓層選項</option>
+             {% for i in range(0,(listd|length),2) %}
+                 <option value={{listd[i]}}>{{listd[i+1]}}</option>
+             {% endfor %}
+          </select>
+          <button style="width: 50px; " name="sureb">查詢</button>
+        </div>
+        
+     </form>
+   </div>                                                                                          
+</div>
+
+
+<div class="con">
+  <!-- 第一張固定左上角 -->
+  <div class="img1"><img src={{pictureid}} alt="背景圖" /></div>
+  <!-- 其餘圖片動態生成 -->
+  {% for i in range(img|length) %}
+    {% if imgdata[i] == 1 %}
+      <div class="img{{ i+2 }}"><a href="#popup{{ i+2 }}"><img src="2.png" alt="圖{{ i+2 }}" /></a>img{{ i+2 }}</div>
+    {% else %}
+      <div class="img{{ i+2 }}"><a href="#popup{{ i+2 }}"><img src="3.png" alt="圖{{ i+2 }}" /></a>img{{ i+2 }}</div>
+    {% endif %}
+      <div id="popup{{ i+2 }}" class="popup{{ i+2 }}">
+        <div class="form{{ i+2 }}"><form name="frm" method="post" action="/test108?img=img{{ i+2 }}"><br><h4>img{{ i+2 }}請輸入指示燈編號</h4><input type="text" name="radio1" value="" ><button style="width: 50px; " name="sureb">修改</button></form></div>                                                                                          
+      </div>
+  {% endfor %}
+</div>
+
+<script>
+// When the user clicks on div, open the popup
+function myFunction() {
+  var popup = document.getElementById("form01");
+  popup.classList.toggle("show");
+}
+
+function showPopup() {
+  $(".form01").before('<div id=grayBack></div>');
+
+  var popupH = $(".form01").height();
+  var popupW = $(".form01").width();
+
+  //$("#popUp").css("margin-top", "-" + (popupH / 2 + 40) + "px");
+  //$("#popUp").css("margin-left", "-" + popupH / 2 + "px");
+
+  $("#grayBack").css('opacity', 0).fadeTo(300, 0.5, function() {
+    $(".form01").fadeIn(500);
+  });
+}
+
+</script>
+
+
+</body>
+</html>

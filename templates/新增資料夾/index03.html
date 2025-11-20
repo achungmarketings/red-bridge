@@ -1,0 +1,76 @@
+﻿<html>
+<head>
+
+<title>導覽列</title>
+<style>
+a{
+    text-decoration: none;color: #333;
+}
+ul{margin:0; padding:0;list-style:none;}
+ul.list1>li{float:left;}
+
+ul li{padding:0 30px;line-height:40px;color:black;background-color:white;}
+ul li{border:#ccc 1px solid;white-space: nowrap;}
+
+ul ul{display:none;position:absolute;}
+ul li:hover{background-color:red;color:white;}
+ul li:hover>ul{display:block;}
+ul ul ul{left:70%;}
+
+</style>
+</head>
+
+<body>
+<ul class="list1">
+  <li><a class="dropdown-item1" href="/test1">html語法</a>
+    <ul>
+     <li><a class="dropdown-item2" href="/test1">版面設定</a></li>
+     <li><a class="dropdown-item3" href="/test1">文字編排</a></li>
+     <li><a class="dropdown-item4" href="/test1">項目符號</a></li>
+     <li><a class="dropdown-item5" href="/test1">插入圖片</a></li>
+     <li><a class="dropdown-item6" href="/test1">超連結</a></li>
+     <li><a class="dropdown-item7" href="/test1">表格</a></li>
+     <li><a class="dropdown-item8" href="/test1">頁框設計</a></li>
+     <li><a class="dropdown-item9" href="/test1">Iframe</a>
+   <ul>
+          <li><a class="dropdown-itema" href="/test1">Video</a></li>
+          <li><a class="dropdown-itemb" href="/test1">Audio</a></li>
+          <li><a class="dropdown-itemc" href="/test1">Emded</a></li>
+        </ul>
+     </li>
+     <li><a class="dropdown-itemd" href="/test1">表單</a></li>
+    </ul>
+   </li>
+
+   <li><a class="dropdown-iteme" href="/test1">css階層式樣式表</a></li>
+
+   <li><a class="dropdown-itemf" href="/test1">javascript</a>
+      <ul>
+        <li><a class="dropdown-itemg" href="/test1">jQuery</a></li>
+        <li><a class="dropdown-itemh" href="/test1">Ajax</a></li>
+      </ul>
+   </li>
+</ul>
+<br><br>
+        <h1>My Website Text {{width1}}</h1>
+        
+        <table border="1" bordercolor="blue" rules = "rows">
+                <tr>
+                {% for i in columnname1 %}
+                    <th bgcolor="grey"  width={{(width1/9)}} align="center" >{{i}}</td>
+                {% endfor %}
+                </tr>
+                {% for j in range(13) %}
+                    <tr>
+                    {% for i in range(3) %}
+                        {% for k in range(3) %}
+                            <td   width={{(width1/9)}} align="center">{{i}}{{j}}{{k}}</td>
+                        {% endfor %}
+                    {% endfor %}
+                    </tr>
+                {% endfor %}
+        </table>
+
+</body>
+</html>
+

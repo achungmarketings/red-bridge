@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+  
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+  <title>userset02</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css">
+    <script src="https://unpkg.com/jquery@3.4.1/dist/jquery.min.js"></script>
+    <script src="https://unpkg.com/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+  
+</head>
+<body>
+     <nav class="navbar navbar-default">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand">
+            <img src="F.jpg">
+          </a>
+          <button class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu">
+            <span class="sr-only">導覽按鈕1</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+        <div id="navbar-menu" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="/test0">首頁</a></li> 
+              {% for i in range(0,(conx|length),3) %}
+                {% if loop.previtem is defined %}
+                    {% if conx[loop.previtem] % 10 == 0 and conx[i] % 10 == 0 %}
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                    {% elif (conx[loop.previtem] % 10 == 0) and (conx[i] % 10 != 0) %}  
+                        <ul class="dropdown-menu">
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 != 0) %}  
+                        <li><a href={{conx[i+2]}} target="_self">{{conx[i+1]}}</a></li>
+                    {% elif (conx[loop.previtem] % 10 != 0) and (conx[i] % 10 == 0) %}  
+                        </ul>
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                          </a>
+                    {% endif %}
+                {% else %}
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <label>{{conx[i+1]}}</label>
+                            <span class="caret"></span>
+                        </a>
+                {% endif %}          
+              {% endfor %}             
+              {% if conx[(conx|length)-3] % 10 == 0 %}
+                  </li>
+                  
+              {% else %}
+                       </ul> 
+                     </li> 
+                     
+              {% endif %}
+            
+            <li><a href="/index">登出</a></li>
+          </ul>
+          <p class="navbar-text">歡迎來到muchung!</p>
+        </div>
+      </div>
+    </nav>
+
+
+<div>
+<div>
+<div style="text-align: center;"><big><big>使用者帳密設定</big></big><br>
+</div>
+<br>
+<div style="text-align: center;">使 用 者 id&nbsp; ：<input name="userid"><br>
+</div>
+<br>
+<div style="text-align: center;">使用者名稱：<input name="username"><br>
+</div>
+<br>
+<div style="text-align: center;">使用者密碼：<input name="userpass"><br>
+</div>
+<br>
+<div style="text-align: center;">
+<a href="/test103a" id="test"><button class="btn btn-default" style="width: 120px; height: 40px; font-size: 20px;">確定</button></a>
+<a href="test103b" id="test"><button class="btn btn-default" style="width: 120px; height: 40px; font-size: 20px;">取消</button></a>
+<br>
+<div style="text-align: left;"><br>
+<div><br>
+</div>
+<br>
+</div>
+</div>
+<br>
+</div>
+<br>
+</div>
+
+</body></html>
