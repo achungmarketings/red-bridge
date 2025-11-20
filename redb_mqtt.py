@@ -6,9 +6,10 @@ from time import sleep
 # from selenium import webdriver
 
 #計算螢幕寬度程式碼
-import tkinter as tk
-root = tk.Tk()          # 產生 tkinter 視窗
-width = root.winfo_screenwidth()
+# import tkinter as tk
+# root = tk.Tk()          # 產生 tkinter 視窗
+# width = root.winfo_screenwidth()
+width = 1300
 
 #啟動程式，並指定路徑給圖片使用
 #app=Flask(__name__)#建立application 物件
@@ -3586,5 +3587,6 @@ if __name__=='__main__':
     #debug=True表示程式碼更新後，程式會自動更新
     # app.run('0.0.0.0', debug=True)
     app.run(debug= True,host='0.0.0.0')
+
 
 
